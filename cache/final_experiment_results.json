@@ -1,0 +1,85 @@
+{
+  "model_and_ablations": {
+    "Proposed Full Model (Dual-Stream + Cross-Attention)": {
+      "Recall@1": 81.52,
+      "Recall@2": 92.96,
+      "Recall@3": 96.48,
+      "MRR": 89.25,
+      "nDCG@3": 90.5,
+      "nDCG@5": 91.98
+    },
+    "Ablation 1: Without Cross-Attention (Bi-Encoder Cosine)": {
+      "Recall@1": 69.5,
+      "Recall@2": 84.16,
+      "Recall@3": 91.5,
+      "MRR": 81.24,
+      "nDCG@3": 82.42,
+      "nDCG@5": 85.94
+    },
+    "Ablation 2: Without Visual Stream (Text-Only)": {
+      "Recall@1": 21.7,
+      "Recall@2": 42.23,
+      "Recall@3": 63.34,
+      "MRR": 47.38,
+      "nDCG@3": 45.21,
+      "nDCG@5": 60.3
+    },
+    "Ablation 3: Without Textual Stream (Visual-Only)": {
+      "Recall@1": 36.36,
+      "Recall@2": 61.0,
+      "Recall@3": 77.71,
+      "MRR": 59.35,
+      "nDCG@3": 60.26,
+      "nDCG@5": 69.45
+    }
+  },
+  "per_subset_breakdown": {
+    "FetaTab": {
+      "count": 52,
+      "Recall@1": 88.46,
+      "Recall@2": 96.15,
+      "Recall@3": 98.08,
+      "MRR": 93.33,
+      "nDCG@3": 94.28,
+      "nDCG@5": 95.02
+    },
+    "PaperTab": {
+      "count": 57,
+      "Recall@1": 96.49,
+      "Recall@2": 100.0,
+      "Recall@3": 100.0,
+      "MRR": 98.25,
+      "nDCG@3": 98.71,
+      "nDCG@5": 98.71
+    },
+    "SciGraphQA": {
+      "count": 61,
+      "Recall@1": 90.16,
+      "Recall@2": 98.36,
+      "Recall@3": 100.0,
+      "MRR": 94.81,
+      "nDCG@3": 96.16,
+      "nDCG@5": 96.16
+    },
+    "SlideVQA": {
+      "count": 83,
+      "Recall@1": 45.78,
+      "Recall@2": 77.11,
+      "Recall@3": 89.16,
+      "MRR": 68.05,
+      "nDCG@3": 71.57,
+      "nDCG@5": 76.14
+    },
+    "SPIQA": {
+      "count": 88,
+      "Recall@1": 95.45,
+      "Recall@2": 97.73,
+      "Recall@3": 97.73,
+      "MRR": 97.16,
+      "nDCG@3": 96.89,
+      "nDCG@5": 97.87
+    }
+  },
+  "total_test_samples": 341,
+  "total_failures": 63
+}

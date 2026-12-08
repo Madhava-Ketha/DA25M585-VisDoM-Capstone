@@ -1,0 +1,6 @@
+﻿.venv/
+VisDoM/
+cache/page_images/
+cache/multimodal_doc_features.pt
+__pycache__/
+*.pyc

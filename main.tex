@@ -1,0 +1,175 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em}
+
+\title{\vspace{-1.2em}\textbf{Document/Region Ranking for Question-Grounded Evidence Retrieval}}
+\author{
+    Student Name: Madhava Ketha \quad | \quad Enrollment Number: DA25M585 \\
+    Department of Data Science and Artificial Intelligence, Indian Institute of Technology Madras (IITM)
+}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+
+\section{Abstract}
+Locating the exact supporting document for a natural language question becomes challenging when enterprise or scientific collections combine dense prose with structured tables, statistical plots, and multi-slide presentations. Purely lexical rankers overlook graphical semantics, whereas unadapted vision-language encoders struggle with fine-grained textual constraints. In this capstone project, we build an end-to-end multimodal ranking architecture evaluated on the VisDoM benchmark spanning five heterogeneous domains: FetaTab, PaperTab, SciGraphQA, SlideVQA, and SPIQA. Given a query and a five-document candidate pool containing one ground-truth source and four distractors, our framework encodes page images via CLIP-ViT-B/32 and extracted document text chunks via RoBERTa-base into a unified latent space. A multi-head cross-attention module aligns query embeddings against page-level visual and textual tokens, coupled with a calibrated BM25 lexical residual and trained under an InfoNCE contrastive objective. On the stratified test split ($n=341$), our proposed ranker achieves \textbf{81.52\% Recall@1}, \textbf{89.25\% MRR}, and \textbf{91.98\% nDCG@5}, outperforming sparse BM25 (+6.15\% Recall@1) and zero-shot CLIP (+23.16\% Recall@1). Ablation studies confirm that cross-attention fusion contributes +12.02\% Recall@1 over bi-encoder pooling.
+
+\section{Introduction}
+Information retrieval systems deployed over technical reports, academic publications, and business slide decks must reason across diverse visual and textual layouts. Classical sparse retrieval pipelines rely exclusively on extracted text tokens and fail when answers reside in chart axes, figure trends, or visual slide hierarchies. Conversely, off-the-shelf dense visual models lack fine-grained sensitivity to entity names and numerical constraints embedded in dense tables.
+
+The objective of this work is to design, implement, and benchmark a lightweight multimodal ranking pipeline capable of ordering candidate documents by their evidential relevance to a natural language question. Our primary contributions are:
+\begin{itemize}
+    \item A dual-stream visual-linguistic representation pipeline combining page-level CLIP-ViT features with chunked RoBERTa textual embeddings and modality-type encodings.
+    \item A multi-head cross-attention fusion and hybrid scoring mechanism trained via InfoNCE contrastive loss over hard negative candidate pools.
+    \item Comprehensive benchmarking against BM25 and zero-shot CLIP baselines, alongside component ablations, per-domain breakdowns across all five VisDoM subsets, and qualitative failure taxonomy.
+\end{itemize}
+Experimental evaluation demonstrates consistent gains across all ranking metrics, reaching 96.48\% Recall@3 overall and exceeding 90\% Recall@1 on single-document table and scientific figure domains.
+
+\section{Problem and Dataset}
+
+\subsection{Problem Definition}
+Formally, given an input question $q$ and a candidate set $C = \{c_1, c_2, \dots, c_n\}$ of $n=5$ multimodal documents, the task is to learn a relevance scoring function $S(q, c_i) \in \mathbb{R}$ that induces a descending permutation over $C$. Each candidate pool comprises exactly one gold document $c^* \in C$ containing the ground-truth answer evidence and four distractor documents drawn from the same domain. The ranking objective is to minimize the position index of $c^*$:
+\begin{equation}
+    \text{rank}(c^*) = 1 + \sum_{c_j \in C \setminus \{c^*\}} \mathbb{I}\!\left(S(q, c_j) > S(q, c^*)\right)
+\end{equation}
+A candidate is deemed relevant if and only if its pages, figures, or tabular structures contain the evidential facts required to answer $q$.
+
+\subsection{Dataset Description}
+We evaluate on the \textbf{VisDoM} (Visual Document Matching) dataset \cite{suri2025visdom}, which curates 2,268 valid query--document ranking instances across 1,416 source PDFs spanning five multimodal sub-datasets: \textbf{FetaTab} ($350$) and \textbf{PaperTab} ($377$) for Wikipedia and scientific tables, \textbf{SPIQA} ($586$) for multi-panel figures and tables in academic papers, \textbf{SciGraphQA} ($407$) for statistical plots and charts, and \textbf{SlideVQA} ($551$) for multi-page presentation decks. Every query is paired with a five-document candidate pool ($1$ gold, $4$ distractors) annotated with supporting evidence pages and answers. We construct a deterministic, domain-stratified split of \textbf{70\% Train ($1,587$)}, \textbf{15\% Validation ($340$)}, and \textbf{15\% Test ($341$)} samples.
+
+\subsection{Data Preparation}
+Using PyMuPDF, each unique candidate PDF ($1,328$ documents across splits) is parsed up to $P_{\max}=6$ pages to extract embedded text and render 130-DPI RGB page images resized to $512 \times 512$ pixels. Extracted text is segmented into up to $C_{\max}=4$ contiguous chunks of 180 words for dense encoding, while tokenized lower-case text is indexed per candidate pool for normalized BM25 prior computation. Hard negatives are formed directly from the four domain-matched distractor PDFs within each query's candidate set.
+
+\section{Methodology}
+
+\subsection{Overview}
+Figure~\ref{fig:methodology} illustrates our dual-stream multimodal cross-attention ranking framework. Queries and candidate documents are projected into a shared 256-dimensional latent space before undergoing token-level cross-attention interaction and hybrid relevance scoring.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.92\linewidth]{methodology.png}
+    \caption{Overview of the proposed dual-stream multimodal cross-attention ranking pipeline.}
+    \label{fig:methodology}
+\end{figure}
+
+\subsection{Representation}
+\subsubsection{Text Representation}
+Each query $q$ is encoded using both \texttt{roberta-base} ($768\text{-d}$ mean-pooled hidden states) \cite{liu2019roberta} and \texttt{CLIP-Text} ($512\text{-d}$ projected embeddings) \cite{radford2021clip}. Concatenating both vectors and passing through a LayerNorm-GELU projection yields the unified query vector $h_q \in \mathbb{R}^{256}$. Candidate document text chunks are similarly encoded with \texttt{roberta-base} and projected into token embeddings $T_{c_i} \in \mathbb{R}^{C_{\max} \times 256}$ plus a learned textual modality embedding $e_{\text{txt}}$.
+
+\subsubsection{Visual Representation}
+Rendered document pages are passed through frozen \texttt{openai/clip-vit-base-patch32} \cite{radford2021clip} to extract L2-normalized $512\text{-d}$ visual embeddings per page. A learned linear-GELU projection layer maps page features into $V_{c_i} \in \mathbb{R}^{P_{\max} \times 256}$, augmented with a learned visual modality embedding $e_{\text{vis}}$.
+
+\subsubsection{Multimodal Representation}
+For each candidate $c_i$, visual page tokens and textual chunk tokens are concatenated along the sequence dimension into a unified multimodal token sequence $M_{c_i} = [V_{c_i}; T_{c_i}] \in \mathbb{R}^{(P_{\max}+C_{\max}) \times 256}$ accompanied by boolean validity masks to ignore padded slots.
+
+\subsection{Retrieval and Ranking}
+To capture fine-grained alignment between question semantics and specific pages or text segments, a 4-head cross-attention module uses $h_q$ as the query over keys and values $M_{c_i}$, followed by residual layer normalization and a two-layer GELU feed-forward network to yield the fused representation $z_{q, c_i} \in \mathbb{R}^{256}$. The final relevance logit combines normalized cosine similarity, a learned linear projection head $w^\top z_{q,c_i}$, a learnable inverse temperature $\tau^{-1}$, and a gated z-normalized BM25 lexical prior $b(q, c_i)$:
+\begin{equation}
+    S(q, c_i) = \exp(\gamma) \left( \frac{h_q^\top z_{q,c_i}}{\|h_q\|_2 \|z_{q,c_i}\|_2} + 0.5\, w^\top z_{q,c_i} \right) + \alpha\, b(q, c_i)
+\end{equation}
+Candidates in $C$ are sorted in descending order of $S(q, c_i)$ to produce ranks 1 through 5.
+
+\subsection{Training and Inference}
+The network is trained using the \textbf{InfoNCE contrastive cross-entropy loss} over each five-candidate pool:
+\begin{equation}
+    \mathcal{L}_{\text{InfoNCE}} = -\frac{1}{B}\sum_{m=1}^{B} \log \frac{\exp\!\left(S(q_m, c_m^*)\right)}{\sum_{k=1}^{5} \exp\!\left(S(q_m, c_{m,k})\right)}
+\end{equation}
+We optimize all projection, modality embedding, cross-attention, and gating parameters using \textbf{AdamW} ($\text{lr} = 3\times 10^{-4}$, weight decay $= 0.01$, dropout $= 0.25$) with cosine learning rate annealing, gradient norm clipping at $1.0$, batch size $16$, and $18$ epochs with checkpoint selection via validation MRR. At inference time, an unseen query and its five candidates undergo a single forward pass to yield calibrated softmax probabilities and ranked document indices.
+
+\subsection{Baselines and Evaluation Metrics}
+We compare against two standard baselines: (1) \textbf{BM25} \cite{robertson2009bm25}, a sparse lexical baseline over extracted document text, and (2) \textbf{Zero-Shot CLIP} \cite{radford2021clip}, a dense visual baseline computing cosine similarity between CLIP query embeddings and mean-pooled page embeddings. Performance is evaluated using \textbf{Recall@$k$} ($k \in \{1,2,3\}$), \textbf{Mean Reciprocal Rank (MRR)}, and \textbf{nDCG@$k$} ($k \in \{3,5\}$).
+
+\section{Experiments}
+
+\subsection{Experimental Setup}
+All preprocessing, training, and evaluation pipelines were executed in Python 3.12 using PyTorch 2.6 (CUDA 12.4) and Hugging Face Transformers on an NVIDIA GeForce RTX 3060 Laptop GPU (6 GB VRAM). Pre-extracting multimodal backbone embeddings across all 1,328 unique PDFs took 108 seconds, and training each model variant for 18 epochs completed in under 15 seconds.
+
+\subsection{Design and Implementation}
+To isolate architectural contributions under identical candidate pools and splits, we trained four variants with fixed random seed $42$: (i) the \textbf{Proposed Full Model}, (ii) \textbf{Without Cross-Attention} (bi-encoder mean-pooled cosine similarity), (iii) \textbf{Text-Only} (ablating visual page tokens), and (iv) \textbf{Visual-Only} (ablating document text chunks).
+
+\section{Results and Discussion}
+
+\subsection{Quantitative Results}
+Table~\ref{tab:results} compares our proposed architecture against both baselines across the 341 test queries. Our hybrid multimodal cross-attention ranker achieves \textbf{81.52\% Recall@1} and \textbf{89.25\% MRR}, surpassing BM25 by \textbf{+6.15\% Recall@1} (+5.64\% MRR) and outperforming Zero-Shot CLIP by \textbf{+23.16\% Recall@1} (+15.86\% MRR). While Zero-Shot CLIP captures high-level visual themes, it lacks sensitivity to exact entity names and tabular values; conversely, BM25 struggles when evidence is conveyed through visual layouts and charts.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{Recall@1} & \textbf{Recall@2} & \textbf{Recall@3} & \textbf{MRR} & \textbf{nDCG@3} & \textbf{nDCG@5} \\
+\midrule
+Zero-Shot CLIP (Dense Visual) & 58.36 & 75.37 & 85.04 & 73.39 & 73.93 & 79.98 \\
+BM25 (Sparse Lexical) & 75.37 & 83.58 & 87.68 & 83.61 & 82.60 & 87.63 \\
+\textbf{Proposed Full Model} & \textbf{81.52} & \textbf{92.96} & \textbf{96.48} & \textbf{89.25} & \textbf{90.50} & \textbf{91.98} \\
+\bottomrule
+\end{tabular}
+\caption{Retrieval performance (\%) on the VisDoM test set ($n=341$).}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}{0.51\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/results_comparison.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.47\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/domain_breakdown.png}
+    \end{minipage}
+    \caption{Left: Comparison across baselines, ablations, and proposed model. Right: Per-domain breakdown.}
+    \label{fig:charts}
+\end{figure}
+
+\subsection{Ablation Study}
+Table~\ref{tab:ablation} quantifies each architectural component. Removing cross-attention reduces Recall@1 from 81.52\% to 69.50\% (-12.02\%), confirming that token-level query--document attention is critical for pinpointing localized evidence rather than averaging across all pages. Removing either the visual stream (21.70\% R@1) or textual stream (36.36\% R@1) causes severe degradation, demonstrating strong complementarity between visual page layouts and dense textual semantics.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{Recall@1} & \textbf{Recall@2} & \textbf{Recall@3} & \textbf{MRR} & \textbf{nDCG@3} & \textbf{nDCG@5} \\
+\midrule
+\textbf{Full Model (Dual-Stream + Cross-Attn)} & \textbf{81.52} & \textbf{92.96} & \textbf{96.48} & \textbf{89.25} & \textbf{90.50} & \textbf{91.98} \\
+Without Cross-Attention (Bi-Encoder Cosine) & 69.50 & 84.16 & 91.50 & 81.24 & 82.42 & 85.94 \\
+Without Textual Stream (Visual-Only) & 36.36 & 61.00 & 77.71 & 59.35 & 60.26 & 69.45 \\
+Without Visual Stream (Text-Only) & 21.70 & 42.23 & 63.34 & 47.38 & 45.21 & 60.30 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation study (\%) evaluating modality and fusion contributions on the VisDoM test set.}
+\label{tab:ablation}
+\end{table}
+
+\subsection{Per-Domain Breakdown and Error Analysis}
+Across the five VisDoM domains (Figure~\ref{fig:charts}, right), our model achieves \textbf{96.49\% R@1} on PaperTab ($n=57$), \textbf{95.45\% R@1} on SPIQA ($n=88$), \textbf{90.16\% R@1} on SciGraphQA ($n=61$), and \textbf{88.46\% R@1} on FetaTab ($n=52$), but drops to \textbf{45.78\% R@1} (\textbf{89.16\% R@3}) on SlideVQA ($n=83$). Inspecting the 63 total test errors reveals three primary failure modes:
+\begin{enumerate}
+    \item \textbf{Page Truncation in Long Slide Decks (SlideVQA):} On \texttt{SlideVQA\_22} (\emph{``Where does the company which was awarded 2400 Patents in 2010 have the IP Transformation Center in Europe?''}), the gold deck (\texttt{alcatel-lucenteesoverview...pdf}) was ranked 2nd behind \texttt{mobile-advertising-trends...pdf} because the target slide lay beyond the $P_{\max}=6$ page window.
+    \item \textbf{Multi-Hop Cross-Slide Synthesis:} On \texttt{SlideVQA\_1798} (\emph{``Among supporters of the party where six candidates are vying for the nomination...''}), the gold election deck (\texttt{publicopinionlandscape-election201610...pdf}, $p=0.35$) narrowly trailed a survey deck ($p=0.42$) due to indirect entity naming across multiple slides.
+    \item \textbf{Fine-Grained Entity/Symbol Distractors:} On \texttt{FetaTab\_13306} (\emph{``Who won the Favorite New TV Drama at the People's Choice Awards in 2011?''}), \texttt{Kathy Najimy.pdf} outranked \texttt{Hawaii Five-0 (2010 TV series).pdf} due to overlapping award-show tables; on \texttt{SciGraphQA\_scgqa\_380}, mathematical symbol $C(z,r)$ caused a near-miss rank-2 prediction (\texttt{1803.10225v1.pdf}, $p=0.20$ vs.\ \texttt{1906.01562v2.pdf}, $p=0.43$).
+\end{enumerate}
+
+\subsection{Qualitative Analysis}
+In successful retrievals, the cross-attention layer effectively binds visual figure semantics with technical terminology. For example, on \texttt{SPIQA\_spiqa\_207} (\emph{``In the figure from the HUMBI paper that presents gaze, face, hand, and body appearance, how does the median appearance contrast with view-specific appearance?''}), our model ranked \texttt{1812.00281v3.pdf} first with $0.701$ probability despite four closely related computer-vision distractor papers. Similarly, on \texttt{SlideVQA\_1330}, it correctly ranked \texttt{dentalplaqueperio...pdf} first with $0.989$ confidence by aligning domain-specific microbiological terms with early slide diagrams.
+
+\section{Conclusion}
+We presented a dual-stream multimodal cross-attention ranking framework for question-grounded evidence retrieval on the VisDoM benchmark. By jointly attending over CLIP-ViT page representations and RoBERTa textual chunks alongside a calibrated BM25 lexical prior under InfoNCE contrastive training, our model achieved 81.52\% Recall@1 and 89.25\% MRR, substantially outperforming both sparse and zero-shot dense baselines while maintaining sub-minute training efficiency on a 6 GB GPU. Key limitations include the six-page truncation bound on lengthy slide decks and reliance on frozen backbone encoders. Future work will incorporate hierarchical page-selection pre-filtering for 20+ page decks and parameter-efficient LoRA fine-tuning of domain-aware document vision encoders.
+
+\section{Code and Docker Image Link}
+\begin{itemize}
+    \item \textbf{GitHub Repository:} \url{https://github.com/madhavaketha/DA25M585-VisDoM-Capstone}
+    \item \textbf{Docker Hub Image:} \url{https://hub.docker.com/r/madhavaketha/visdom-multimodal-ranker} (\texttt{docker pull madhavaketha/visdom-multimodal-ranker:v1})
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
