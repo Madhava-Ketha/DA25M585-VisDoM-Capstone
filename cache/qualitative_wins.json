@@ -1,0 +1,427 @@
+[
+  {
+    "sample_id": "SPIQA_spiqa_207",
+    "subset": "SPIQA",
+    "question": "In the figure from the HUMBI paper that presents gaze, face, hand, and body appearance, how does the \"median appearance,\" representing the average of all multiview images, contrast with the \"view-specific appearance,\" which is rendered from a particular viewpoint?",
+    "gold_doc": "1812.00281v3.pdf",
+    "predicted_top1": "1812.00281v3.pdf",
+    "predicted_rank_list": [
+      "1812.00281v3.pdf",
+      "1803.04572v2.pdf",
+      "1906.10843v1.pdf",
+      "1703.10730v2.pdf",
+      "1703.04887v4.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.701,
+    "gold_prob": 0.701
+  },
+  {
+    "sample_id": "SlideVQA_1330",
+    "subset": "SlideVQA",
+    "question": "What are three types of categories of that which the early organism consists of streptococci which dominates bacterial populations including s.mutans and s.sanguis by pathogenic effects?",
+    "gold_doc": "dentalplaqueperio-120125055232-phpapp02_95.pdf",
+    "predicted_top1": "dentalplaqueperio-120125055232-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "dentalplaqueperio-120125055232-phpapp02_95.pdf",
+      "buselmay2012-141017152353-conversion-gate02_95.pdf",
+      "roadsectorppt-july7-100901040020-phpapp02_95.pdf",
+      "cboppsinstaffingwebinarslideshare10-151013182434-lva1-app6891_95.pdf",
+      "marymeekersinternettrends2015underlined-150604010855-lva1-app6891_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9887,
+    "gold_prob": 0.9887
+  },
+  {
+    "sample_id": "FetaTab_7984",
+    "subset": "FetaTab",
+    "question": "How successful were the films Aan and Awaara?",
+    "gold_doc": "List of highest-grossing Indian films in overseas markets.pdf",
+    "predicted_top1": "List of highest-grossing Indian films in overseas markets.pdf",
+    "predicted_rank_list": [
+      "List of highest-grossing Indian films in overseas markets.pdf",
+      "Tom Felton.pdf",
+      "Jimi Jamison.pdf",
+      "Standard deviation.pdf",
+      "Elinor Donahue.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7225,
+    "gold_prob": 0.7225
+  },
+  {
+    "sample_id": "SlideVQA_188",
+    "subset": "SlideVQA",
+    "question": "Which two characteristics involve a shift away from the mentality of command and control toward one more focused on employee commitment, Knowledge Development, Performance-Reward Linkage, and Egalitarianism?",
+    "gold_doc": "ch16-150313050025-conversion-gate01_95.pdf",
+    "predicted_top1": "ch16-150313050025-conversion-gate01_95.pdf",
+    "predicted_rank_list": [
+      "ch16-150313050025-conversion-gate01_95.pdf",
+      "aviewoffruitcultureinafghanistan-141025192131-conversion-gate02_95.pdf",
+      "agile-australia-when-enterprise-meets-devops-150623023618-lva1-app6891_95.pdf",
+      "automobilesector1-110819081233-phpapp01_95.pdf",
+      "appotamobilemarketreportq1-140409223140-phpapp01_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7584,
+    "gold_prob": 0.7584
+  },
+  {
+    "sample_id": "SPIQA_spiqa_184",
+    "subset": "SPIQA",
+    "question": "What are the three key steps in the second encoding stage ($E_2$), as depicted in Figure 3, of your GAN-based video compression framework, and how do they contribute to the soft edge detection and compression process?",
+    "gold_doc": "1811.10673v1.pdf",
+    "predicted_top1": "1811.10673v1.pdf",
+    "predicted_rank_list": [
+      "1811.10673v1.pdf",
+      "1705.09296v2.pdf",
+      "1708.03797v1.pdf",
+      "1805.01216v3.pdf",
+      "1704.05958v2.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8217,
+    "gold_prob": 0.8217
+  },
+  {
+    "sample_id": "FetaTab_10266",
+    "subset": "FetaTab",
+    "question": "Other than The Swan Princess, what other pre-2000's films did Larisa Oleynik play in?",
+    "gold_doc": "Larisa Oleynik.pdf",
+    "predicted_top1": "Larisa Oleynik.pdf",
+    "predicted_rank_list": [
+      "Larisa Oleynik.pdf",
+      "List of Game of the Year awards.pdf",
+      "1972 Miami Dolphins season.pdf",
+      "Spartan army.pdf",
+      "List of districts of Nepal.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8491,
+    "gold_prob": 0.8491
+  },
+  {
+    "sample_id": "SPIQA_spiqa_42",
+    "subset": "SPIQA",
+    "question": "Based on Figure 12 of the paper, how does the simple two-layer parameter network, responsible for applying long-range, non-linear deformation fields, compare in complexity and function to the more intricate deformation network, which uses de-convolutional layers to generate dense deformation fields for refining liquid surfaces?",
+    "gold_doc": "1704.07854v4.pdf",
+    "predicted_top1": "1704.07854v4.pdf",
+    "predicted_rank_list": [
+      "1704.07854v4.pdf",
+      "1605.07496v3.pdf",
+      "1703.02507v3.pdf",
+      "1611.04363v2.pdf",
+      "1704.04539v2.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8573,
+    "gold_prob": 0.8573
+  },
+  {
+    "sample_id": "FetaTab_14073",
+    "subset": "FetaTab",
+    "question": "How many 1984-85 playoff points, 1987-88 playoff assists, career playoff goals, career playoff assists, and career playoff points did Wayne Gretzky achieve?",
+    "gold_doc": "List of career achievements by Wayne Gretzky.pdf",
+    "predicted_top1": "List of career achievements by Wayne Gretzky.pdf",
+    "predicted_rank_list": [
+      "List of career achievements by Wayne Gretzky.pdf",
+      "Luke Arnold.pdf",
+      "Katherine Helmond.pdf",
+      "Haviland Morris.pdf",
+      "Peter Sallis.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7127,
+    "gold_prob": 0.7127
+  },
+  {
+    "sample_id": "SlideVQA_1995",
+    "subset": "SlideVQA",
+    "question": "Regarding the smartphone sales in the United States, what is the number shown for the year in which TV accounted for 44% of the U.S. consumer media consumption share?",
+    "gold_doc": "rjowen-digitalexperiences-140714083730-phpapp01_95.pdf",
+    "predicted_top1": "rjowen-digitalexperiences-140714083730-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "rjowen-digitalexperiences-140714083730-phpapp01_95.pdf",
+      "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "colors-141027065047-conversion-gate01_95.pdf",
+      "dieselenginelubrication-150205043455-conversion-gate02_95.pdf",
+      "betacodex-organizeforcomplexity-120624124755-phpapp02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8923,
+    "gold_prob": 0.8923
+  },
+  {
+    "sample_id": "SlideVQA_1753",
+    "subset": "SlideVQA",
+    "question": "What is the combined percentage of online adults using Pinterest and the social media platform which 8% get their news from in 2013?",
+    "gold_doc": "pacaaronsmithpresentation-140729112205-phpapp02_95.pdf",
+    "predicted_top1": "pacaaronsmithpresentation-140729112205-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "pacaaronsmithpresentation-140729112205-phpapp02_95.pdf",
+      "realestateinvestmenttrust-141212011105-conversion-gate01_95.pdf",
+      "analysisofkoreanwinemarket-20150902-daejeon-150829090424-lva1-app6891_95.pdf",
+      "barcampbournemouthcanvaskeynote-100410160445-phpapp02_95.pdf",
+      "basiccomputerorganizationanddesign-140519134906-phpapp02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8626,
+    "gold_prob": 0.8626
+  },
+  {
+    "sample_id": "SPIQA_spiqa_268",
+    "subset": "SPIQA",
+    "question": "In the encoding module depicted in Figure f of the Devon paper, how does the residual connection between the Conv 512 \u00d7 3 \u00d7 3, stride 2 layer and the Conv 512 \u00d7 3 \u00d7 3, stride 1 layer contribute to improving gradient flow during training and addressing the vanishing gradient problem?",
+    "gold_doc": "1802.07351v2.pdf",
+    "predicted_top1": "1802.07351v2.pdf",
+    "predicted_rank_list": [
+      "1802.07351v2.pdf",
+      "1701.06171v4.pdf",
+      "1703.00060v2.pdf",
+      "1703.02507v3.pdf",
+      "1707.06320v2.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7513,
+    "gold_prob": 0.7513
+  },
+  {
+    "sample_id": "FetaTab_931",
+    "subset": "FetaTab",
+    "question": "What role did William Moseley play in the 2016 film \"Friend Request\"?",
+    "gold_doc": "William Moseley (actor).pdf",
+    "predicted_top1": "William Moseley (actor).pdf",
+    "predicted_rank_list": [
+      "William Moseley (actor).pdf",
+      "Kurt Seyit ve \u015eura.pdf",
+      "Vancouver Grizzlies.pdf",
+      "List of Toyota manufacturing facilities.pdf",
+      "2014 Indian Super League season.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8258,
+    "gold_prob": 0.8258
+  },
+  {
+    "sample_id": "FetaTab_12484",
+    "subset": "FetaTab",
+    "question": "What year did the song win Favorite Song at the Kids Choice Awards?",
+    "gold_doc": "You Belong with Me.pdf",
+    "predicted_top1": "You Belong with Me.pdf",
+    "predicted_rank_list": [
+      "You Belong with Me.pdf",
+      "Bethany Joy Lenz.pdf",
+      "Eleanor Tomlinson.pdf",
+      "Athletics at the 2016 Summer Olympics \u2013 Men's 400 metres.pdf",
+      "List of districts of Nepal.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7309,
+    "gold_prob": 0.7309
+  },
+  {
+    "sample_id": "SlideVQA_1899",
+    "subset": "SlideVQA",
+    "question": "What percentage of organizations had an employee recognition program in the year in which employee satisfaction was 22%?",
+    "gold_doc": "shrm-globoforce-employee-recognition-2015-150615144858-lva1-app6892_95.pdf",
+    "predicted_top1": "shrm-globoforce-employee-recognition-2015-150615144858-lva1-app6892_95.pdf",
+    "predicted_rank_list": [
+      "shrm-globoforce-employee-recognition-2015-150615144858-lva1-app6892_95.pdf",
+      "shrmsurveyfindingsstrategic-benefits-health-care-151014192447-lva1-app6891_95.pdf",
+      "ccdenguetaiwo-150925173124-lva1-app6892_95.pdf",
+      "anti-lockabsshow-140614024326-phpapp01_95.pdf",
+      "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.74,
+    "gold_prob": 0.74
+  },
+  {
+    "sample_id": "FetaTab_8419",
+    "subset": "FetaTab",
+    "question": "Which top flight First Division teams were most recently in the Premier League?",
+    "gold_doc": "List of Premier League clubs.pdf",
+    "predicted_top1": "List of Premier League clubs.pdf",
+    "predicted_rank_list": [
+      "List of Premier League clubs.pdf",
+      "Shake It Off.pdf",
+      "Local governance in Kerala.pdf",
+      "Luke Arnold.pdf",
+      "Deepika Chikhalia.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.778,
+    "gold_prob": 0.778
+  },
+  {
+    "sample_id": "SlideVQA_1757",
+    "subset": "SlideVQA",
+    "question": "What is the difference in Avg. Weekly Hours between 2013 and the year when Streaming had a 20% share of the BUSINESS?",
+    "gold_doc": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+    "predicted_top1": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+    "predicted_rank_list": [
+      "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "blueoceanstrategypresentation-130214083415-phpapp02_95.pdf",
+      "everything10minpano9-15-150904223222-lva1-app6892_95.pdf",
+      "amethodologyforbuildingtheinternetofthings1-141127194112-conversion-gate01_95.pdf",
+      "aviewoffruitcultureinafghanistan-141025192131-conversion-gate02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9679,
+    "gold_prob": 0.9679
+  },
+  {
+    "sample_id": "SlideVQA_1284",
+    "subset": "SlideVQA",
+    "question": "Which vehicle from 1968 was one of the first race cars with that which generates approximately 33% of the downforce?",
+    "gold_doc": "formula1presentation-110611164555-phpapp01_95.pdf",
+    "predicted_top1": "formula1presentation-110611164555-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "formula1presentation-110611164555-phpapp01_95.pdf",
+      "buselmay2012-141017152353-conversion-gate02_95.pdf",
+      "anatomyofboneandcartilage1-150828115100-lva1-app6892_95.pdf",
+      "shrmsurveyfindingsstrategic-benefits-health-care-151014192447-lva1-app6891_95.pdf",
+      "connectivetissue-150209063549-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.8394,
+    "gold_prob": 0.8394
+  },
+  {
+    "sample_id": "SlideVQA_1064",
+    "subset": "SlideVQA",
+    "question": "What apparatus is used for determining what can be expressed in Millimeters, Micro meters, nano meters, pico meters, or fanto meters by the gravity sedimentation method?",
+    "gold_doc": "cdocumentsandsettingsamitsirmydocumentsmycompleteddownloadsmicromeritics-090805003354-phpapp02_95.pdf",
+    "predicted_top1": "cdocumentsandsettingsamitsirmydocumentsmycompleteddownloadsmicromeritics-090805003354-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "cdocumentsandsettingsamitsirmydocumentsmycompleteddownloadsmicromeritics-090805003354-phpapp02_95.pdf",
+      "architecture-150102195159-conversion-gate01_95.pdf",
+      "erpmodule-120905074920-phpapp02_95.pdf",
+      "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "axuremeetup-130504183752-phpapp02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9928,
+    "gold_prob": 0.9928
+  },
+  {
+    "sample_id": "SlideVQA_1824",
+    "subset": "SlideVQA",
+    "question": "How much is the Total PR value (in USD M) from Social Media to Sponsors on association with the league whose SSI score is 33.3?",
+    "gold_doc": "researchreportonfootballinindia2015-150122112755-conversion-gate01_95.pdf",
+    "predicted_top1": "researchreportonfootballinindia2015-150122112755-conversion-gate01_95.pdf",
+    "predicted_rank_list": [
+      "researchreportonfootballinindia2015-150122112755-conversion-gate01_95.pdf",
+      "nativesummit-140908132043-phpapp01_95.pdf",
+      "aseaneconomicintegration-100314152951-phpapp01_95.pdf",
+      "alternativetoplasticandglobalwarming-140912094328-phpapp01_95.pdf",
+      "embeddedsysteminvehicles-140413160734-phpapp02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7852,
+    "gold_prob": 0.7852
+  },
+  {
+    "sample_id": "SlideVQA_829",
+    "subset": "SlideVQA",
+    "question": "Is there more of the element which is 2.1% by weight of the Earth\u2019s crust or iron in the bulk earth composition?",
+    "gold_doc": "chapter3-140622095458-phpapp02_95.pdf",
+    "predicted_top1": "chapter3-140622095458-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "chapter3-140622095458-phpapp02_95.pdf",
+      "dempartysystemsworkshopv-150307225705-conversion-gate01_95.pdf",
+      "embeddedsysteminvehicles-140413160734-phpapp02_95.pdf",
+      "aqualisaquartzsss-120320224240-phpapp01_95.pdf",
+      "annualresidential110714-141107103135-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9743,
+    "gold_prob": 0.9743
+  },
+  {
+    "sample_id": "FetaTab_9895",
+    "subset": "FetaTab",
+    "question": "Has Jeffrey Donovan played a role as a Kennedy?",
+    "gold_doc": "Jeffrey Donovan.pdf",
+    "predicted_top1": "Jeffrey Donovan.pdf",
+    "predicted_rank_list": [
+      "Jeffrey Donovan.pdf",
+      "Kevin Peter Hall.pdf",
+      "Akkadian Empire.pdf",
+      "List of Canadian islands by area.pdf",
+      "Body mass index.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7421,
+    "gold_prob": 0.7421
+  },
+  {
+    "sample_id": "SlideVQA_995",
+    "subset": "SlideVQA",
+    "question": "Which route has a greater rate and extent to which the active ingredient or active moiety that is absorbed from a drug product and then becomes available at the site of action, intravenous or inhalation?",
+    "gold_doc": "babe-150203065431-conversion-gate01_95.pdf",
+    "predicted_top1": "babe-150203065431-conversion-gate01_95.pdf",
+    "predicted_rank_list": [
+      "babe-150203065431-conversion-gate01_95.pdf",
+      "dmbitalk-150712172913-lva1-app6892_95.pdf",
+      "gcconfessions-150413122429-conversion-gate01_95.pdf",
+      "realestateinvestmenttrust-141212011105-conversion-gate01_95.pdf",
+      "chinajoy-sns-v3-090724053148-phpapp02_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9903,
+    "gold_prob": 0.9903
+  },
+  {
+    "sample_id": "SciGraphQA_scgqa_214",
+    "subset": "SciGraphQA",
+    "question": "Why does the analysis of the closed kinematic chain indicate one independent motion in Figure 20's right plot?",
+    "gold_doc": "1405.7705v1.pdf",
+    "predicted_top1": "1405.7705v1.pdf",
+    "predicted_rank_list": [
+      "1405.7705v1.pdf",
+      "1007.0328v1.pdf",
+      "1603.04153v1.pdf",
+      "1106.3826v2.pdf",
+      "2009.07756v1.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.7764,
+    "gold_prob": 0.7764
+  },
+  {
+    "sample_id": "FetaTab_12604",
+    "subset": "FetaTab",
+    "question": "Who was the first Chief Minister of Punjab, and when were they the Chief Minister?",
+    "gold_doc": "List of Chief Ministers of Punjab (India).pdf",
+    "predicted_top1": "List of Chief Ministers of Punjab (India).pdf",
+    "predicted_rank_list": [
+      "List of Chief Ministers of Punjab (India).pdf",
+      "All India Institutes of Medical Sciences.pdf",
+      "Skye McCole Bartusiak.pdf",
+      "Asa Butterfield.pdf",
+      "1986 FIFA World Cup.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.9502,
+    "gold_prob": 0.9502
+  },
+  {
+    "sample_id": "SlideVQA_395",
+    "subset": "SlideVQA",
+    "question": "What are two components of a chromosome belonging to a cell which reproduces by binary fission?",
+    "gold_doc": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+    "predicted_top1": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+    "predicted_rank_list": [
+      "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+      "8apr2015gdfsession4-150408094801-conversion-gate01_95.pdf",
+      "astudyoftelecom-1226322381341892-8_95.pdf",
+      "realtytrac-auctionwebinarnovember2014-141113150706-conversion-gate01_95.pdf",
+      "monetizationslides-150116120943-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 1,
+    "top1_prob": 0.994,
+    "gold_prob": 0.994
+  }
+]

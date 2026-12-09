@@ -1,0 +1,427 @@
+[
+  {
+    "sample_id": "SlideVQA_22",
+    "subset": "SlideVQA",
+    "question": "Where does the company which was awarded 2400 Patents in 2010 have the IP Transformation Center in Europe?",
+    "gold_doc": "alcatel-lucenteesoverview-120403090342-phpapp01_95.pdf",
+    "predicted_top1": "mobile-advertising-trends-report-2014-140925094854-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "mobile-advertising-trends-report-2014-140925094854-phpapp02_95.pdf",
+      "alcatel-lucenteesoverview-120403090342-phpapp01_95.pdf",
+      "finalppthighrise-130504010636-phpapp02_95.pdf",
+      "assessmentoffetalwellbeinginpregnancyandlabour-jaipur-150303105805-conversion-gate01_95.pdf",
+      "connectivetissue-150209063549-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.965,
+    "gold_prob": 0.0274
+  },
+  {
+    "sample_id": "FetaTab_13306",
+    "subset": "FetaTab",
+    "question": "Who won the \"Favorite New TV Drama\" at the People's Choice Awards in 2011?",
+    "gold_doc": "Hawaii Five-0 (2010 TV series).pdf",
+    "predicted_top1": "Kathy Najimy.pdf",
+    "predicted_rank_list": [
+      "Kathy Najimy.pdf",
+      "Nora Arnezeder.pdf",
+      "Omaha, Nebraska.pdf",
+      "Married to the Mob.pdf",
+      "Hawaii Five-0 (2010 TV series).pdf"
+    ],
+    "gold_rank": 5,
+    "top1_prob": 0.5194,
+    "gold_prob": 0.0543
+  },
+  {
+    "sample_id": "SciGraphQA_scgqa_380",
+    "subset": "SciGraphQA",
+    "question": "What conclusion about latent variable similarity can be drawn from the peak in C(z,r) in this research?",
+    "gold_doc": "1803.10225v1.pdf",
+    "predicted_top1": "1906.01562v2.pdf",
+    "predicted_rank_list": [
+      "1906.01562v2.pdf",
+      "1803.10225v1.pdf",
+      "2010.07597v2.pdf",
+      "1509.08992v2.pdf",
+      "1810.03742v1.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.431,
+    "gold_prob": 0.2005
+  },
+  {
+    "sample_id": "SlideVQA_1798",
+    "subset": "SlideVQA",
+    "question": "Among supporters of the party where six candidates are vying for the nomination, what is the difference in percentage who want a candidate that Will make compromises compared to a candidate that Will stick to their positions?",
+    "gold_doc": "publicopinionlandscape-election201610-151013152816-lva1-app6892_95.pdf",
+    "predicted_top1": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "publicopinionlandscape-election201610-151013152816-lva1-app6892_95.pdf",
+      "20140706whatcanfundraiserslearnfromrappers-140707171243-phpapp02_95.pdf",
+      "cleancartechnology-150606144000-lva1-app6891_95.pdf",
+      "alternativestotheimpulse-responsemodel-131125154606-phpapp02_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.4161,
+    "gold_prob": 0.3495
+  },
+  {
+    "sample_id": "SlideVQA_1184",
+    "subset": "SlideVQA",
+    "question": "What are four types of that which sources include DRYLANDS, CULTIVATED, and COASTAL among others?",
+    "gold_doc": "creatingeconomiesofnaturepptpresentation04-09-2010-100521023140-phpapp02_95.pdf",
+    "predicted_top1": "anaofspine-101212113106-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "anaofspine-101212113106-phpapp01_95.pdf",
+      "applicationandadvancesofpolymers-141224015235-conversion-gate02_95.pdf",
+      "creatingeconomiesofnaturepptpresentation04-09-2010-100521023140-phpapp02_95.pdf",
+      "etbworldconflictseng090319-090319105418-phpapp02_95.pdf",
+      "axuremeetup-130504183752-phpapp02_95.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.5424,
+    "gold_prob": 0.0039
+  },
+  {
+    "sample_id": "SlideVQA_213",
+    "subset": "SlideVQA",
+    "question": "What is the meaning of the person\u2019s name who was of the tribe of Judah and probably a member of the royal family?",
+    "gold_doc": "bookofdaniel-090827093753-phpapp01_95.pdf",
+    "predicted_top1": "bearing1-151117114834-lva1-app6892_95.pdf",
+    "predicted_rank_list": [
+      "bearing1-151117114834-lva1-app6892_95.pdf",
+      "bookofdaniel-090827093753-phpapp01_95.pdf",
+      "associationmappinginplants-150413205026-conversion-gate01_95.pdf",
+      "finalpresentationbayes-151030084118-lva1-app6892_95.pdf",
+      "finala-141102115850-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.5938,
+    "gold_prob": 0.3221
+  },
+  {
+    "sample_id": "PaperTab_5a9f94ae296dda06c8aec0fb389ce2f68940ea88",
+    "subset": "PaperTab",
+    "question": "Based on the experimental results, by how many percentage points does the proposed multi-head decoder method improve the Character Error Rate compared to the best-performing multi-head attention model?",
+    "gold_doc": "1804.08050.pdf",
+    "predicted_top1": "2002.00652.pdf",
+    "predicted_rank_list": [
+      "2002.00652.pdf",
+      "1804.08050.pdf",
+      "1908.11546.pdf",
+      "1803.09230.pdf",
+      "2002.06424.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.3459,
+    "gold_prob": 0.3233
+  },
+  {
+    "sample_id": "SlideVQA_391",
+    "subset": "SlideVQA",
+    "question": "The approach to align Product Management, Marketing, Pricing, Sales, and Other business functions helps your company move to a process based on what?",
+    "gold_doc": "b2bproductsalesforstartupsbylucboillyv0-160406160814_95.pdf",
+    "predicted_top1": "finala-141102115850-conversion-gate01_95.pdf",
+    "predicted_rank_list": [
+      "finala-141102115850-conversion-gate01_95.pdf",
+      "appannieapp012015new0126-150126041258-conversion-gate02_95.pdf",
+      "b2bproductsalesforstartupsbylucboillyv0-160406160814_95.pdf",
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "buselmay2012-141017152353-conversion-gate02_95.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.3125,
+    "gold_prob": 0.2191
+  },
+  {
+    "sample_id": "SlideVQA_1773",
+    "subset": "SlideVQA",
+    "question": "In 2012-13, what was the difference between USA and Australia in consumption of the element which has been used to cure cancers?",
+    "gold_doc": "newmicrosoftpowerpointpresentation-140302025348-phpapp01_95.pdf",
+    "predicted_top1": "ccdenguetaiwo-150925173124-lva1-app6892_95.pdf",
+    "predicted_rank_list": [
+      "ccdenguetaiwo-150925173124-lva1-app6892_95.pdf",
+      "newmicrosoftpowerpointpresentation-140302025348-phpapp01_95.pdf",
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "anatomyofboneandcartilage1-150828115100-lva1-app6892_95.pdf",
+      "apideck3-150304174454-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.595,
+    "gold_prob": 0.3799
+  },
+  {
+    "sample_id": "SlideVQA_1342",
+    "subset": "SlideVQA",
+    "question": "What are two requirements for that for which the population in India is accelerating related to the environment?",
+    "gold_doc": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+    "predicted_top1": "fluxinvestorpresentation-140122121938-phpapp02_95.pdf",
+    "predicted_rank_list": [
+      "fluxinvestorpresentation-140122121938-phpapp02_95.pdf",
+      "citizenscience-practiceandpolicy-huji-151214131928_95.pdf",
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "asean2015-140727051418-phpapp02_95.pdf",
+      "earthlinkweb-150213112111-conversion-gate02_95.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.8278,
+    "gold_prob": 0.0442
+  },
+  {
+    "sample_id": "SlideVQA_760",
+    "subset": "SlideVQA",
+    "question": "When was the program created that has PRIVACY ISSUES AND POOR BUILT IN CONTROL?",
+    "gold_doc": "consofexcelspreadsheets-ifraeem-160315082502_95.pdf",
+    "predicted_top1": "awsustainablefinal-110317140215-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "awsustainablefinal-110317140215-phpapp01_95.pdf",
+      "consofexcelspreadsheets-ifraeem-160315082502_95.pdf",
+      "buildakickassteam-nopingpongtablerequired-151117144722-lva1-app6891_95.pdf",
+      "seotrainingbywebseoservices-120104095209-phpapp02_95.pdf",
+      "anaofspine-101212113106-phpapp01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.7994,
+    "gold_prob": 0.0699
+  },
+  {
+    "sample_id": "FetaTab_18496",
+    "subset": "FetaTab",
+    "question": "How many seasons did the The Fresh Prince of Bel-Air air for, and how many total episodes were there?",
+    "gold_doc": "The Fresh Prince of Bel-Air.pdf",
+    "predicted_top1": "Total Drama All-Stars and Pahkitew Island.pdf",
+    "predicted_rank_list": [
+      "Total Drama All-Stars and Pahkitew Island.pdf",
+      "Love & Hip Hop.pdf",
+      "The Fresh Prince of Bel-Air.pdf",
+      "Big Brovaz.pdf",
+      "Scream & Shout.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.3194,
+    "gold_prob": 0.2484
+  },
+  {
+    "sample_id": "SlideVQA_716",
+    "subset": "SlideVQA",
+    "question": "What step is between monitoring changes occurring inside and outside the body and motor output?",
+    "gold_doc": "chapter7-nervoussystem-151216152753_95.pdf",
+    "predicted_top1": "efis-140411041451-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "efis-140411041451-phpapp01_95.pdf",
+      "chapter7-nervoussystem-151216152753_95.pdf",
+      "everything10minpano9-15-150904223222-lva1-app6892_95.pdf",
+      "b2bproductsalesforstartupsbylucboillyv0-160406160814_95.pdf",
+      "reutersinstitutedigitalnewsreport2014-140620083406-phpapp01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.6536,
+    "gold_prob": 0.3464
+  },
+  {
+    "sample_id": "SciGraphQA_scgqa_197",
+    "subset": "SciGraphQA",
+    "question": "How does the performance of the neural network in Figure 10 differ when moving clockwise and counter-clockwise?",
+    "gold_doc": "1707.02342v1.pdf",
+    "predicted_top1": "2006.09358v2.pdf",
+    "predicted_rank_list": [
+      "2006.09358v2.pdf",
+      "1804.00243v2.pdf",
+      "1707.02342v1.pdf",
+      "1808.06818v1.pdf",
+      "1205.4213v2.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.5017,
+    "gold_prob": 0.113
+  },
+  {
+    "sample_id": "FetaTab_18621",
+    "subset": "FetaTab",
+    "question": "How many units did the Subaru Tribeca sold in 2013 and how does that compare to its sales in 2012?",
+    "gold_doc": "Subaru Tribeca.pdf",
+    "predicted_top1": "List of FIFA World Cup winners.pdf",
+    "predicted_rank_list": [
+      "List of FIFA World Cup winners.pdf",
+      "Subaru Tribeca.pdf",
+      "2014 Tour de France.pdf",
+      "Ren\u00e9 Auberjonois.pdf",
+      "List of Chief Ministers of West Bengal.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.3706,
+    "gold_prob": 0.3543
+  },
+  {
+    "sample_id": "SlideVQA_860",
+    "subset": "SlideVQA",
+    "question": "Which requires 3D rendering, an enhanced version of reality created by the use of technology to overlay digital information on an image of something being viewed through a device (such as a smartphone camera) or virtual reality?",
+    "gold_doc": "brennpunkt2015neuburger-151110110849-lva1-app6892_95.pdf",
+    "predicted_top1": "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+    "predicted_rank_list": [
+      "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+      "avoidingdeathbypowerpointslideshare-090322075422-phpapp01_95.pdf",
+      "brennpunkt2015neuburger-151110110849-lva1-app6892_95.pdf",
+      "b2b-social-testing-lopez-141009140744-conversion-gate02_95.pdf",
+      "blackfriday-131210025239-phpapp02_95.pdf"
+    ],
+    "gold_rank": 3,
+    "top1_prob": 0.4153,
+    "gold_prob": 0.0908
+  },
+  {
+    "sample_id": "FetaTab_1525",
+    "subset": "FetaTab",
+    "question": "What was the first institute of medical sciences in India and when did it open?",
+    "gold_doc": "All India Institutes of Medical Sciences.pdf",
+    "predicted_top1": "2014 Tour de France.pdf",
+    "predicted_rank_list": [
+      "2014 Tour de France.pdf",
+      "All India Institutes of Medical Sciences.pdf",
+      "The Lion King (musical).pdf",
+      "University of Miami.pdf",
+      "Purdue Boilermakers football.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.5603,
+    "gold_prob": 0.3123
+  },
+  {
+    "sample_id": "SciGraphQA_scgqa_376",
+    "subset": "SciGraphQA",
+    "question": "According to Fig. 6 in the research paper, how does the learning algorithm's convergence manifest over iterations?",
+    "gold_doc": "1410.7867v1.pdf",
+    "predicted_top1": "1201.0070v1.pdf",
+    "predicted_rank_list": [
+      "1201.0070v1.pdf",
+      "1410.7867v1.pdf",
+      "1808.10082v4.pdf",
+      "1909.03961v2.pdf",
+      "1509.02054v1.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.4528,
+    "gold_prob": 0.2232
+  },
+  {
+    "sample_id": "SlideVQA_89",
+    "subset": "SlideVQA",
+    "question": "Is Penetration of the book, access levels of which range from public domain to short term loan or rentals, higher in Public or Academic libraries?",
+    "gold_doc": "2013alapurchasing-130214144910-phpapp02_95.pdf",
+    "predicted_top1": "finalpresentationbayes-151030084118-lva1-app6892_95.pdf",
+    "predicted_rank_list": [
+      "finalpresentationbayes-151030084118-lva1-app6892_95.pdf",
+      "annualresidential110714-141107103135-conversion-gate01_95.pdf",
+      "awsustainablefinal-110317140215-phpapp01_95.pdf",
+      "2013alapurchasing-130214144910-phpapp02_95.pdf",
+      "amethodologyforbuildingtheinternetofthings1-141127194112-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 4,
+    "top1_prob": 0.3411,
+    "gold_prob": 0.0979
+  },
+  {
+    "sample_id": "SlideVQA_1108",
+    "subset": "SlideVQA",
+    "question": "What is the death rate per 100,000 for \u201cBRAIN ATTACK\u201d?",
+    "gold_doc": "cerebralhemorrhage-090619101057-phpapp01_95.pdf",
+    "predicted_top1": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "ebs-pgconnectshelsinkisept2016v4-150907095857-lva1-app6892_95.pdf",
+      "citizenscience-practiceandpolicy-huji-151214131928_95.pdf",
+      "foodstartups-10settembre-150213043959-conversion-gate01_95.pdf",
+      "cerebralhemorrhage-090619101057-phpapp01_95.pdf"
+    ],
+    "gold_rank": 5,
+    "top1_prob": 0.3355,
+    "gold_prob": 0.0176
+  },
+  {
+    "sample_id": "FetaTab_8350",
+    "subset": "FetaTab",
+    "question": "Who own the second-longest drought and who is the first?",
+    "gold_doc": "List of NBA franchise post-season droughts.pdf",
+    "predicted_top1": "List of Chief Ministers of Andhra Pradesh.pdf",
+    "predicted_rank_list": [
+      "List of Chief Ministers of Andhra Pradesh.pdf",
+      "List of NBA franchise post-season droughts.pdf",
+      "Shake It Off.pdf",
+      "The Legend of Korra.pdf",
+      "Victoria Hamilton.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.741,
+    "gold_prob": 0.2372
+  },
+  {
+    "sample_id": "SlideVQA_1741",
+    "subset": "SlideVQA",
+    "question": "What is the difference in the number of PLHIV - on ART compared to PLHIV - not registered in the country with 28 NGOs supported by the GF?",
+    "gold_doc": "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+    "predicted_top1": "landslides-150301232437-conversion-gate02_95.pdf",
+    "predicted_rank_list": [
+      "landslides-150301232437-conversion-gate02_95.pdf",
+      "dempartysystemsworkshopv-150307225705-conversion-gate01_95.pdf",
+      "chapter3-cellsandtissues-150929133200-lva1-app6891_95.pdf",
+      "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+      "141121organicwayforward-141123090600-conversion-gate02_95.pdf"
+    ],
+    "gold_rank": 4,
+    "top1_prob": 0.9583,
+    "gold_prob": 0.0031
+  },
+  {
+    "sample_id": "SlideVQA_1724",
+    "subset": "SlideVQA",
+    "question": "What is the difference between the Median age of the USA and the country that has the fastest growing economy in Asia?",
+    "gold_doc": "phstartupreportv5-130727005123-phpapp02_95.pdf",
+    "predicted_top1": "shrmsurveyfindingsstrategic-benefits-health-care-151014192447-lva1-app6891_95.pdf",
+    "predicted_rank_list": [
+      "shrmsurveyfindingsstrategic-benefits-health-care-151014192447-lva1-app6891_95.pdf",
+      "phstartupreportv5-130727005123-phpapp02_95.pdf",
+      "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "aviewoffruitcultureinafghanistan-141025192131-conversion-gate02_95.pdf",
+      "dempartysystemsworkshopv-150307225705-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.5479,
+    "gold_prob": 0.309
+  },
+  {
+    "sample_id": "SlideVQA_505",
+    "subset": "SlideVQA",
+    "question": "Did the percentage of total mobile search ad spending for the company valued near 400 billion dollars increase or decrease from 2012 to 2014?",
+    "gold_doc": "brandinnovators2015trends-150105172645-conversion-gate01_95.pdf",
+    "predicted_top1": "chinakeynoteforeastmeetswest-141107201900-conversion-gate01_95.pdf",
+    "predicted_rank_list": [
+      "chinakeynoteforeastmeetswest-141107201900-conversion-gate01_95.pdf",
+      "brandinnovators2015trends-150105172645-conversion-gate01_95.pdf",
+      "automobilesector1-110819081233-phpapp01_95.pdf",
+      "cobaltpresentation-110513172526-phpapp02_95.pdf",
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.8207,
+    "gold_prob": 0.1767
+  },
+  {
+    "sample_id": "SlideVQA_1745",
+    "subset": "SlideVQA",
+    "question": "What is the combined number of NGOs supported by the GF for Serbia and the country with 2,167 PLHIV - on ART?",
+    "gold_doc": "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+    "predicted_top1": "formula1presentation-110611164555-phpapp01_95.pdf",
+    "predicted_rank_list": [
+      "formula1presentation-110611164555-phpapp01_95.pdf",
+      "ngosocialcontractingenundpfinal-160224122114_95.pdf",
+      "landslides-150301232437-conversion-gate02_95.pdf",
+      "dw4o1lzzr1urnmyylxae-140519214231-phpapp01_95.pdf",
+      "apideck3-150304174454-conversion-gate01_95.pdf"
+    ],
+    "gold_rank": 2,
+    "top1_prob": 0.7713,
+    "gold_prob": 0.109
+  }
+]
